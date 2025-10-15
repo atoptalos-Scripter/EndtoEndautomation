@@ -158,3 +158,40 @@ await wrapper.fill('#username', 'testuser');
 await wrapper.click('#login-button');
 ```
 
+
+## Runtime & technical flow
+
+What happens when you run:
+
+```bash
+npx cucumber-js features/yourtarget.feature
+```
+
+- Cucumber CLI loads the specified feature file(s) and parses Gherkin scenarios.
+- Cucumber locates matching step definitions in `step_definitions/` and loads hooks from `hooks/`.
+- The test `World` and `Before` hooks run first — here we create the Playwright browser/context/page and any shared objects (wrapper, logger). `dotenv` is usually loaded in a Given or hook so environment values (from `.env` or `.env.example`) are available.
+- Each Gherkin step is executed in order. Step definitions call page-objects (from `pages/pom/`) which call the `PlaywrightWrapper` for browser interactions. This keeps selectors and actions co-located and reusable.
+- During execution the framework records artifacts: screenshots on failure, video, and Playwright traces. API calls (when present) are executed via Playwright's request API or helper utilities.
+- After steps complete the `After` hooks run to collect artifacts and generate reports (HTML/JSON/Allure). Exit status reflects scenario pass/fail.
+
+Technical organization & flow (how the project is kept)
+
+- features/: Gherkin scenarios — high-level behavior.
+- step_definitions/: Glue code that maps Gherkin to implementation. Steps stay thin and delegate to POMs.
+- pages/pom/: Page Object Model classes. Each page exposes actions (navigate, login, click, extract) and locators as properties.
+- pages/base/: Shared base page logic (common waits, navigation helpers).
+- utils/: Wrapper, logger, and small helpers (data readers, report helpers).
+- hooks/: Environment setup/teardown (browser lifecycle, test data setup, report wiring).
+
+Design choices
+
+- Single-source-of-truth for selectors: locators live in POMs to avoid duplication.
+- Environment-driven configuration: `.env` / `.env.example` for URLs and credentials — no secrets in code.
+- Wrapper + POM: wrapper centralizes Playwright quirks and retries; POMs expose readable domain actions.
+
+Where to look when something fails
+
+- `reports/screenshots/` and `reports/videos/` for visual clues.
+- `reports/traces/` for Playwright trace playback.
+- `reports/cucumber-report.html` or Allure for structured results and step details.
+

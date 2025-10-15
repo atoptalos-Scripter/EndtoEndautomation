@@ -25,7 +25,7 @@ const browserOptions: Record<string, LaunchOptions> = {
       '--disable-features=IsolateOrigins,site-per-process',
       '--no-proxy-server'
     ],
-    slowMo: 20
+    slowMo: 10
   },
   msedge: {
     channel: 'msedge',

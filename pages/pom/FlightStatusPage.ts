@@ -16,7 +16,9 @@ export class FlightStatusPage extends BasePage {
   verifytoLocation = "//span[@class='airport-name destination']";
 
   reenterfromfield = "(//input[contains(@id,'abcFormFieldElement')])[1]";
+  //chooseoptionreenterfromfield = "(//*[text()='From']//following::div[@class='abc-ripple-wrapper'])[2]";
   chooseoptionreenterfromfield = "(//*[text()='From']//following::div[@class='abc-ripple-wrapper'])[2]";
+  //reentertofield = "(//input[contains(@id,'abcFormFieldElement')])[2]";
   reentertofield = "(//input[contains(@id,'abcFormFieldElement')])[2]";
   chooseoptionreentertofield = "(//*[text()='To']//following::div[@class='abc-ripple-wrapper'])[2]";
 
@@ -24,7 +26,9 @@ export class FlightStatusPage extends BasePage {
   allStopsOptionText = "(//input[contains(@id,'abcRadioButtonElement')])[1]";
   closeicon = "//*[@class='icon icon-close']";
   searchbuttonnewpage = "//button[@class='abc-button abc-button-height-default abc-button-theme-blue abc-button-type-primary abc-dir-ltr user-select-none ng-star-inserted']//span[text()=' Search ']";
-  targetflight = "//div[@class='flight-cards-wrapper ng-star-inserted']//div[@class='ac-card ng-star-inserted'][1]";
+  //targetflight = "(//img[@class='icon-plane ng-star-inserted'])[1]";
+  targetflight = "((//div[@class='flight-icon'])[1]//preceding::div[@class='flight-number-status'])[1]";
+  //targetflight = "//div[@class='flight-cards-wrapper ng-star-inserted']//div[@class='ac-card ng-star-inserted'][1]//div[@class='flight-cards-container ng-star-inserted'][1]|//div[@class='flight-cards-wrapper ng-star-inserted']//div[@class='ac-card ng-star-inserted'][1]";
   flightStatusText = "//div[@class='flight-statuses column']//h2[@class='ng-star-inserted']";
   baggageCarousel = "//span[contains(@class, 'col2') and contains(text(), 'Baggage carousel')]     /following-sibling::span[contains(@class, 'col3')]//span[contains(@class, 'ng-star-inserted')]";
 

@@ -47,14 +47,36 @@ export class RegisterEventPage extends BasePage {
   async fillAddress(addr: string) { await this.wrapper.fill(this.addressInput, addr); }
   async fillTelephone(phone: string) { await this.wrapper.fill(this.telephoneInput, phone); }
   async fillEventName(name: string) { await this.wrapper.fill(this.eventNameInput, name); }
-  async fillCity(city: string) { await this.wrapper.fill(this.cityInput, city); }
-  async clickStartDate() { await this.wrapper.click(this.startDateInput); }
+  async fillCity(city: string) {
+    await this.wrapper.fill(this.cityInput, city);
+    // focus the city input, then press ArrowDown and Enter to pick an autocomplete suggestion
+    await this.wrapper.page.locator(this.cityInput).focus();
+    await this.wrapper.page.keyboard.press('ArrowDown');
+    console.log('Pressed ArrowDown on city input');
+    await this.wrapper.page.keyboard.press('Enter');
+    console.log('Pressed Enter on city input');
+  }
+  async clickStartDate() {
+    // Wait for the start date input to be visible before clicking; provide clearer error when missing
+    try {
+      await this.wrapper.waitForVisible(this.startDateInput, 1500);
+      await this.wrapper.click(this.startDateInput);
+    } catch (e) {
+      const msg = `Failed to click start date input ${this.startDateInput}: ${e}`;
+      console.error(msg);
+      throw new Error(msg);
+    }
+  }
   async clickEndDate() { await this.wrapper.click(this.endDateInput); }
   async fillStartDate(dateStr: string) { await this.wrapper.fill(this.startDateInput, dateStr); }
   async fillEndDate(dateStr: string) { await this.wrapper.fill(this.endDateInput, dateStr); }
   async fillPassengers(count: string) { await this.wrapper.fill(this.passengersInput, count); }
   async checkTerms() { await this.wrapper.click(this.termsCheckbox); }
-  async clickContinue() { await this.wrapper.click(this.continueButton); }
+  async clickContinue() {
+    // debug: log when continue is invoked to help trace unexpected calls
+    try { console.info('DEBUG: clickContinue invoked'); } catch (e) { /* ignore */ }
+    await this.wrapper.click(this.continueButton);
+  }
   async clickConfirm() { await this.wrapper.click(this.confirmButton); }
   async clickDone() { await this.wrapper.click(this.doneButton); }
 }
